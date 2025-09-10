@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaTool - أدوات PDF المتقدمة والذكية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .rtl { direction: rtl; }
+        .ltr { direction: ltr; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover:hover { transform: translateY(-2px); transition: all 0.3s ease; }
+        .loading { animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-blue-600">NexaTool</h1>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button id="langToggle" class="px-3 py-1 text-sm bg-gray-100 rounded-md hover:bg-gray-200">
+                        English
+                    </button>
+                    <div id="userMenu" class="hidden">
+                        <span id="userName" class="text-gray-700"></span>
+                        <button id="logoutBtn" class="ml-4 px-4 py-2 text-sm bg-red-500 text-white rounded-md hover:bg-red-600">
+                            تسجيل خروج
+                        </button>
+                    </div>
+                    <div id="authButtons">
+                        <button id="loginBtn" class="px-4 py-2 text-sm bg-blue-500 text-white rounded-md hover:bg-blue-600 ml-2">
+                            تسجيل دخول
+                        </button>
+                        <button id="registerBtn" class="px-4 py-2 text-sm bg-green-500 text-white rounded-md hover:bg-green-600">
+                            إنشاء حساب
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="app">
+        <!-- Landing Page -->
+        <div id="landingPage">
+            <!-- Hero Section -->
+            <section class="gradient-bg text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <h1 class="text-5xl font-bold mb-6">
+                        أدوات PDF المتقدمة والذكية
+                    </h1>
+                    <p class="text-xl mb-8 opacity-90">
+                        معالجة ملفات PDF بتقنيات متقدمة وذكية - دمج، تقسيم، ضغط، وأكثر
+                    </p>
+                    <button id="getStartedBtn" class="bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors">
+                        ابدأ الآن مجاناً
+                    </button>
+                </div>
+            </section>
+
+            <!-- Tools Grid -->
+            <section class="py-16">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-12">
+                        أدوات PDF المتاحة
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="toolsGrid">
+                        <!-- Tools will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing -->
+            <section class="py-16 bg-gray-100">
+                <div class="max-w-4xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold text-center mb-12">
+                        خطط الأسعار
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Free Plan -->
+                        <div class="bg-white rounded-lg shadow-md p-8">
+                            <h3 class="text-2xl font-bold mb-4">مجاني</h3>
+                            <div class="text-4xl font-bold mb-6">$0<span class="text-lg text-gray-500">/شهر</span></div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 ml-2"></i> 3 مهام يومياً</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 ml-2"></i> حجم ملف حتى 10MB</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 ml-2"></i> أدوات أساسية</li>
+                            </ul>
+                            <button class="w-full py-3 bg-gray-200 text-gray-700 rounded-md" disabled>
+                                الخطة الحالية
+                            </button>
+                        </div>
+                        
+                        <!-- Premium Plan -->
+                        <div class="bg-white rounded-lg shadow-md p-8 border-2 border-blue-500 relative">
+                            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-4 py-1 rounded-full text-sm">
+                                الأكثر شعبية
+                            </div>
+                            <h3 class="text-2xl font-bold mb-4">مدفوع</h3>
+                            <div class="text-4xl font-bold mb-6">$0.5<span class="text-lg text-gray-500">/شهر</span></div>
+                            <ul class="space-y-3 mb-8">
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 ml-2"></i> مهام غير محدودة</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 ml-2"></i> حجم ملف حتى 200MB</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 ml-2"></i> جميع الأدوات</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 ml-2"></i> معالجة دفعية</li>
+                                <li class="flex items-center"><i class="fas fa-check text-green-500 ml-2"></i> بدون علامة مائية</li>
+                            </ul>
+                            <button id="upgradeBtn" class="w-full py-3 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+                                ترقية الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="hidden">
+            <div class="max-w-7xl mx-auto px-4 py-8">
+                <!-- User Info -->
+                <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h2 class="text-2xl font-bold mb-2">مرحباً، <span id="dashboardUserName"></span></h2>
+                            <p class="text-gray-600">
+                                الاشتراك: <span id="subscriptionType" class="font-semibold"></span>
+                                | المهام المستخدمة اليوم: <span id="tasksUsed" class="font-semibold"></span>
+                            </p>
+                        </div>
+                        <button id="viewSubscriptionBtn" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+                            إدارة الاشتراك
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="dashboardTools">
+                    <!-- Tools will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Tool Page -->
+        <div id="toolPage" class="hidden">
+            <div class="max-w-4xl mx-auto px-4 py-8">
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <div class="text-center mb-8">
+                        <h2 id="toolTitle" class="text-3xl font-bold mb-4"></h2>
+                        <p id="toolDescription" class="text-gray-600"></p>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div id="fileUpload" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center mb-6">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                        <p class="text-lg mb-4">اسحب الملفات هنا أو انقر للاختيار</p>
+                        <input type="file" id="fileInput" class="hidden" multiple accept=".pdf">
+                        <button id="selectFilesBtn" class="px-6 py-3 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+                            اختر الملفات
+                        </button>
+                    </div>
+
+                    <!-- Selected Files -->
+                    <div id="selectedFiles" class="hidden mb-6">
+                        <h3 class="text-lg font-semibold mb-4">الملفات المحددة:</h3>
+                        <div id="filesList" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Process Button -->
+                    <div class="text-center">
+                        <button id="processBtn" class="px-8 py-4 bg-green-500 text-white rounded-md hover:bg-green-600 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled>
+                            <i id="processIcon" class="fas fa-play ml-2"></i>
+                            <span id="processText">معالجة الملفات</span>
+                        </button>
+                    </div>
+
+                    <!-- Progress -->
+                    <div id="progressSection" class="hidden mt-8">
+                        <div class="bg-gray-200 rounded-full h-4 mb-4">
+                            <div id="progressBar" class="bg-blue-500 h-4 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <p id="progressText" class="text-center text-gray-600">جاري المعالجة...</p>
+                    </div>
+
+                    <!-- Result -->
+                    <div id="resultSection" class="hidden mt-8 p-6 bg-green-50 rounded-lg">
+                        <div class="text-center">
+                            <i class="fas fa-check-circle text-4xl text-green-500 mb-4"></i>
+                            <h3 class="text-xl font-semibold mb-4">تمت المعالجة بنجاح!</h3>
+                            <p id="resultMessage" class="text-gray-600 mb-6"></p>
+                            <button id="downloadBtn" class="px-6 py-3 bg-blue-500 text-white rounded-md hover:bg-blue-600">
+                                <i class="fas fa-download ml-2"></i>
+                                تحميل النتيجة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold">تسجيل الدخول</h3>
+                    <button id="closeLoginModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2">كلمة المرور</label>
+                        <input type="password" id="loginPassword" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-blue-500 text-white rounded-md hover:bg-blue-600 mb-4">
+                        تسجيل الدخول
+                    </button>
+                </form>
+                
+                <div class="text-center mb-4">
+                    <span class="text-gray-500">أو</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <button id="googleLoginBtn" class="w-full py-3 bg-red-500 text-white rounded-md hover:bg-red-600 flex items-center justify-center">
+                        <i class="fab fa-google ml-2"></i>
+                        تسجيل الدخول بـ Google
+                    </button>
+                    <button id="appleLoginBtn" class="w-full py-3 bg-black text-white rounded-md hover:bg-gray-800 flex items-center justify-center">
+                        <i class="fab fa-apple ml-2"></i>
+                        تسجيل الدخول بـ Apple
+                    </button>
+                </div>
+                
+                <p class="text-center mt-4 text-sm text-gray-600">
+                    ليس لديك حساب؟ 
+                    <button id="showRegisterModal" class="text-blue-500 hover:underline">إنشاء حساب</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold">إنشاء حساب جديد</h3>
+                    <button id="closeRegisterModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="registerForm">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">الاسم الكامل</label>
+                        <input type="text" id="registerName" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">البريد الإلكتروني</label>
+                        <input type="email" id="registerEmail" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium mb-2">كلمة المرور</label>
+                        <input type="password" id="registerPassword" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                        <p class="text-xs text-gray-500 mt-1">يجب أن تكون 6 أحرف على الأقل</p>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-green-500 text-white rounded-md hover:bg-green-600 mb-4">
+                        إنشاء الحساب
+                    </button>
+                </form>
+                
+                <p class="text-center mt-4 text-sm text-gray-600">
+                    لديك حساب بالفعل؟ 
+                    <button id="showLoginModal" class="text-blue-500 hover:underline">تسجيل الدخول</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upgrade Modal -->
+    <div id="upgradeModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold">ترقية الاشتراك</h3>
+                    <button id="closeUpgradeModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="text-center mb-6">
+                    <div class="text-4xl font-bold mb-2">$0.5<span class="text-lg text-gray-500">/شهر</span></div>
+                    <p class="text-gray-600">احصل على جميع المميزات المتقدمة</p>
+                </div>
+                
+                <div class="space-y-3 mb-6">
+                    <button class="w-full py-3 bg-blue-500 text-white rounded-md hover:bg-blue-600 flex items-center justify-center">
+                        <i class="fas fa-credit-card ml-2"></i>
+                        الدفع بالبطاقة الائتمانية
+                    </button>
+                    <button class="w-full py-3 bg-yellow-500 text-white rounded-md hover:bg-yellow-600 flex items-center justify-center">
+                        <i class="fab fa-paypal ml-2"></i>
+                        الدفع عبر PayPal
+                    </button>
+                </div>
+                
+                <p class="text-xs text-gray-500 text-center">
+                    يمكنك إلغاء الاشتراك في أي وقت
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
